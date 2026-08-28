@@ -1,0 +1,13 @@
+# Actual label IDs in dataset.zip (YOLO txt).
+# Filenames: aqd_wpd=未佩戴, aqd_wzqpd=未正确佩戴, aqd_zqpd=正确佩戴
+# Val split matches the dissertation ablation: 168 images / 187 boxes.
+
+path: /root/autodl-tmp/hook-status-agent/data/raw/dataset
+train: train/images
+val: val/images
+test: val/images
+
+names:
+  0: UnBelt_UnHooked
+  1: Belt_UnHooked
+  2: Belt_Hooked

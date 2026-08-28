@@ -1,0 +1,29 @@
+# Figure 3.7 — annotator / policy decision flow (Chen 2026)
+id: fig_3_7_hook_status
+root: harness_visible
+nodes:
+  harness_visible:
+    question: "Are defining harness elements visible on the torso (shoulder straps, dorsal D-ring, or waist belt)?"
+    yes: hook_on_rated_anchor
+    no: UnBelt_UnHooked
+  hook_on_rated_anchor:
+    question: "Is the connector gate visibly closed on a certified / rated anchor (scaffold node, structural steel, approved lifeline)?"
+    yes: Belt_Hooked
+    no: Belt_UnHooked
+
+leaves:
+  Belt_Hooked:
+    risk_hint: ok
+    note: Functional attachment. Vision cannot certify the steel is rated — site anchor map is required.
+  Belt_UnHooked:
+    risk_hint: critical
+    note: Equipped but unprotected. Binary wear detectors miss this class.
+  UnBelt_UnHooked:
+    risk_hint: critical_if_height_zone
+    note: No PFAS on the worker.
+
+borderline:
+  - "Half-hidden connector: still label if harness vs hook evidence is visible; tag occluded=true"
+  - "Hook next to but not on a member: Belt_UnHooked"
+  - "Clipped to non-structural hardware (guard rail of unknown rating, rebar, net): Belt_UnHooked"
+  - "Ambiguous night / motion-blur frames: skip or queue for senior review, do not force a label"

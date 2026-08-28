@@ -1,0 +1,17 @@
+# Numeric IDs follow dataset.zip YOLO labels, not the paper's 1-indexed prose order.
+names:
+  0: UnBelt_UnHooked
+  1: Belt_UnHooked
+  2: Belt_Hooked
+
+definitions:
+  UnBelt_UnHooked: |
+    No defining harness elements on the torso (filename prefix aqd_wpd, 未佩戴).
+  Belt_UnHooked: |
+    Harness visible but hook not on a rated anchor (aqd_wzqpd, 未正确佩戴).
+  Belt_Hooked: |
+    Gate visibly closed on an anchor (aqd_zqpd, 正确佩戴).
+
+recall_first:
+  - Belt_UnHooked
+  - UnBelt_UnHooked

@@ -1,0 +1,59 @@
+{
+  "steps": [
+    {
+      "sample": "unbelt",
+      "status": "ALERT",
+      "n_events": 2,
+      "classes": [
+        "UnBelt_UnHooked",
+        "UnBelt_UnHooked"
+      ],
+      "vlm_backend": "local_transformers",
+      "ok_status": true
+    },
+    {
+      "sample": "unhooked",
+      "status": "ALERT",
+      "n_events": 1,
+      "classes": [
+        "Belt_UnHooked"
+      ],
+      "vlm_backend": "local_transformers",
+      "ok_status": true
+    },
+    {
+      "sample": "hooked",
+      "status": "SAFE",
+      "n_events": 1,
+      "classes": [
+        "Belt_Hooked"
+      ],
+      "vlm_backend": "local_transformers",
+      "ok_status": true
+    }
+  ],
+  "health": {
+    "ok": true,
+    "ready": true,
+    "vlm_backend": "local_transformers",
+    "shadow_mode": true,
+    "review_pending": 115
+  },
+  "pytest": {
+    "ok": true,
+    "summary": "36 passed in 1.84s",
+    "returncode": 0
+  },
+  "cli_demo_notified": true,
+  "cli_agent": "{\"class_name\": \"Belt_UnHooked\", \"source\": \"fig_3_7\", \"not_a_detection\": true}",
+  "inspector": "下一步提醒（复述 Qwen3-VL 简报，不改类别）：\n无钩状态证据不可用。  \nbox_id 1：安全带已挂钩，置信度 0.3629，置信度带低，待人工审核。  \n建议：审查\n允许动词：inspect, correct, stop work, review。class_source=cs-yolo.\n低置信框 [1] 只进复核，不自动派单。",
+  "watch": {
+    "n_frames": 45,
+    "status": "ALERT",
+    "notified": false,
+    "n_events": 1
+  },
+  "video": "/root/autodl-tmp/hook-status-agent/demo/hookguard_walkthrough.mp4",
+  "elapsed_s": 28.6,
+  "failed_samples": []
+}

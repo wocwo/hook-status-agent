@@ -1,0 +1,22 @@
+{
+  "cameras": {
+    "cam_facade_b": {
+      "height_zones": [
+        {
+          "id": "facade_b_l3",
+          "polygon_xy": [[0.05, 0.0], [0.95, 0.0], [0.95, 0.72], [0.05, 0.72]],
+          "altitude_m": 18.0
+        }
+      ]
+    },
+    "uav_default": {
+      "height_zones": [
+        {
+          "id": "full_frame",
+          "polygon_xy": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+          "altitude_m": 15.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+path: /root/autodl-tmp/hook-status-agent/data/raw
+train: train_union.txt
+val: dataset/val/images
+test: dataset/val/images
+names:
+  0: UnBelt_UnHooked
+  1: Belt_UnHooked
+  2: Belt_Hooked

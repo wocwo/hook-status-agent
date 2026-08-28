@@ -1,0 +1,9 @@
+{
+  "images": 168,
+  "added_fn": 54,
+  "added_fp": 52,
+  "added_prefix_mismatch": 6,
+  "skipped_dup": 0,
+  "queue": "/root/autodl-tmp/hook-status-agent/data/sets/hard_cases.jsonl",
+  "pending": 112
+}

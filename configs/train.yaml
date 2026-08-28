@@ -1,0 +1,41 @@
+# Paper Ch.3.2.4 / 4.1.1 training envelope
+task: detect
+mode: train
+model: configs/cs_yolo.yaml
+data: configs/data.yaml
+epochs: 100
+imgsz: 640
+batch: 32
+optimizer: AdamW
+lr0: 0.01
+lrf: 0.01
+cos_lr: true
+patience: 20
+workers: 8
+device: 0
+seed: 0
+cache: True
+exist_ok: True
+# Small-object / site clutter (Sec 3.1.3)
+mosaic: 1.0
+mixup: 0.1
+copy_paste: 0.3
+erasing: 0.4
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 10.0
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+# Classification emphasis on hard hooked/unhooked pairs (paper used focal; this
+# Ultralytics build has no fl_gamma — cls/dfl weights stand in).
+box: 7.5
+cls: 0.5
+dfl: 1.5
+conf: 0.25
+iou: 0.5
+plots: true
+save: true
+project: runs/cs-yolo
+name: train

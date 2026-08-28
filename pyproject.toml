@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hook-status-agent"
+version = "0.1.0"
+description = "Construction-site safety-belt hook-status agent (CS-YOLO + policy + copilot)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "ultralytics>=8.3.0",
+  "opencv-python-headless>=4.8",
+  "numpy>=1.24",
+  "pydantic>=2.0",
+  "pyyaml>=6.0",
+  "pillow>=10.0",
+  "imagehash>=4.3",
+]
+
+[project.scripts]
+hook-status-agent = "hook_status_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hook_status_agent = ["py.typed"]

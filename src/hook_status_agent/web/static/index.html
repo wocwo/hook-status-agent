@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HookGuard · 挂钩合规检测</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <span class="mark"></span>
+      <div>
+        <strong>HookGuard</strong>
+        <span>CS-YOLO + Qwen3-VL · 影子模式不派单</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#hub">Detection Hub</a>
+      <a href="#review">复核队列</a>
+      <a href="#history">Session History</a>
+      <a href="/audit/">Val 图库</a>
+    </nav>
+    <span id="health" class="pill">加载中</span>
+  </header>
+
+  <section class="kpis" id="kpis">
+    <article><p>检测人数</p><b id="k-workers">—</b></article>
+    <article class="alert"><p>违规</p><b id="k-viol">—</b></article>
+    <article class="ok"><p>合规（已挂）</p><b id="k-ok">—</b></article>
+    <article><p>合规率</p><b id="k-rate">—</b></article>
+  </section>
+
+  <main class="grid" id="hub">
+    <section class="card">
+      <h2>Detection Hub</h2>
+      <p class="hint">原图检测；告警帧才跑 Qwen3-VL。也可上传短视频做驻留（非同一张静图重放）。影子模式不会 notify_supervisor。</p>
+      <label class="drop" id="drop" for="file">
+        <input id="file" type="file" accept="image/*,video/mp4,video/webm" hidden>
+        <b>拖入原图或点击选择</b>
+        <span id="fname">未标注的 JPG / PNG，不是带框图</span>
+      </label>
+      <div class="row">
+        <button id="run" type="button">运行检测</button>
+        <button id="clear" type="button" class="ghost">清空</button>
+        <button id="export" type="button" class="ghost">导出本次 JSON</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" data-sample="unbelt">样例 · 未佩戴</button>
+        <button type="button" class="chip" data-sample="unhooked">样例 · 未挂钩</button>
+        <button type="button" class="chip" data-sample="hooked">样例 · 已挂钩</button>
+        <button type="button" class="chip" id="vid-sample">样例视频驻留</button>
+      </div>
+      <div class="stage">
+        <img id="vis" alt="标注结果">
+        <div id="overlay" class="overlay idle">等待上传</div>
+      </div>
+      <p id="sum" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>Safety Agent</h2>
+      <div id="banner" class="status idle">
+        <span class="st">IDLE</span>
+        <h3>等待静图</h3>
+        <p>感知：论文 CS-YOLO。解释：受约束 Qwen3-VL，只能转写检测 JSON，不能改类别。</p>
+      </div>
+      <div id="tracks"></div>
+      <article class="briefing" id="briefing-card" hidden>
+        <h2>Qwen3-VL 简报</h2>
+        <p id="vlm-meta" class="hint"></p>
+        <pre id="briefing">尚未生成</pre>
+      </article>
+      <p id="explain" class="hint"></p>
+      <label class="ask-l" for="q">Inspector（查本次或历史，不改检测）</label>
+      <textarea id="q" rows="2">下一步应该怎么提醒</textarea>
+      <button id="ask" type="button" class="ghost">提问</button>
+      <pre id="ans" hidden></pre>
+      <details>
+        <summary>HookEvent JSON</summary>
+        <pre id="json">尚未检测</pre>
+      </details>
+      <details>
+        <summary>驻留演示（非现场视频）</summary>
+        <p class="hint">同一张静图重放 40 帧，只用于对照策略。</p>
+        <button id="dwell" type="button" class="ghost">运行驻留</button>
+      </details>
+    </section>
+  </main>
+
+  <section class="card hist" id="review">
+    <div class="hist-h">
+      <h2>Officer 复核队列</h2>
+      <div class="chips">
+        <button type="button" class="chip on" data-rev="pending">待审</button>
+        <button type="button" class="chip" data-rev="all">全部</button>
+      </div>
+    </div>
+    <p class="hint">Val 漏检/误检与现场低置信框。relabel 会导出到 train extra，不改 val 标签。不要在这里改检测器正在显示的框。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>类型</th><th>GT</th><th>Pred</th><th>conf</th><th>操作</th></tr>
+        </thead>
+        <tbody id="rev-body">
+          <tr><td colspan="6" class="hint">运行 mine 或检测后出现</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card hist" id="history">
+    <div class="hist-h">
+      <h2>Session History</h2>
+      <div class="chips">
+        <button type="button" class="chip on" data-filter="all">全部</button>
+        <button type="button" class="chip" data-filter="ALERT">违规</button>
+        <button type="button" class="chip" data-filter="SAFE">合规</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>时间</th><th>状态</th><th>人数</th><th>违规</th><th>合规率</th><th>标题</th></tr>
+        </thead>
+        <tbody id="hist-body">
+          <tr><td colspan="7" class="hint">检测后会写入本地审计日志</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    感知：CS-YOLO · 简报：Qwen3-VL · 策略：Fig 3.7 / policy.yaml
+    · 影子模式 · flagged-only VLM · 静图不派单
+  </footer>
+  <div id="busy">CS-YOLO 检测 + Qwen3-VL 简报…</div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

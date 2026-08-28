@@ -1,0 +1,51 @@
+# Deterministic compliance policy. Qwen3-VL must not override this file.
+
+confidence:
+  default: 0.25
+  # Recall-first on lethal / high-risk classes (Ch.4.2)
+  per_class:
+    Belt_Hooked: 0.35
+    Belt_UnHooked: 0.20
+    UnBelt_UnHooked: 0.25
+
+dwell:
+  fps_hint: 15
+  min_frames: 5
+  min_seconds: 1.0
+  majority: 0.6
+
+risk:
+  # class x in_height_zone → risk
+  # Belt_UnHooked in a height zone is the paper's core hazard.
+  matrix:
+    Belt_Hooked:
+      in_zone: ok
+      out_zone: ok
+    Belt_UnHooked:
+      in_zone: critical
+      out_zone: warn
+    UnBelt_UnHooked:
+      in_zone: critical
+      out_zone: ignore
+
+escalation:
+  critical_dwell_seconds: 2.0
+  warn_dwell_seconds: 5.0
+  actions:
+    ok: []
+    ignore: []
+    warn: [log, review_queue]
+    critical: [log, review_queue, notify_supervisor]
+
+# Do not auto-page until Belt_UnHooked recall improves. Supervisor notify is logged only.
+shadow_mode: true
+
+occlusion_conf_penalty: 0.15
+low_altitude_m: 8.0
+
+# Scope limits from dissertation 1.2.3 — downshift, do not invent labels.
+out_of_scope:
+  - night
+  - heavy_rain
+  - extreme_crowd
+  - rigging_procedure

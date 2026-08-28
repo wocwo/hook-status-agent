@@ -1,0 +1,15 @@
+# Dissertation §3.2.5–3.2.6: constrained Qwen3-VL reporter.
+# CS-YOLO JSON is the only authority on class / confidence / geometry.
+model_id: Qwen/Qwen3-VL-4B-Instruct
+local_dir: /root/autodl-tmp/models/Qwen3-VL-4B-Instruct
+imgsz: 640
+max_new_tokens: 384
+# Boxes below this stay pending review; they are not auto-alarms (Fig 4.5).
+review_below: 0.40
+high_conf: 0.70
+flagged_only: true
+permitted_verbs:
+  - inspect
+  - correct
+  - stop work
+  - review
